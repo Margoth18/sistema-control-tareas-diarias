@@ -1,1 +1,109 @@
-GET http://localhost:8181/categories HTTP/1.1
+@host = http://localhost:8181
+
+
+
+### 1. CATEGORÍAS
+
+### POST /categories - Crear nueva categoría
+POST {{host}}/categories
+Content-Type: application/json
+
+{
+  "nombre": "Motocicleta"
+}
+
+### POST /categories - Crear otra categoría
+POST {{host}}/categories
+Content-Type: application/json
+
+{
+  "nombre": "Tricimoto"
+}
+
+### POST /categories - Crear tercera categoría
+POST {{host}}/categories
+Content-Type: application/json
+
+{
+  "nombre": "Carro"
+}
+
+### Ver todas las categorías 
+GET {{host}}/categories
+
+###  Registrar nueva tarea asignándole categoría
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "descripcion": "Reunión con el director",
+  "estado": "pendiente",
+  "prioridad": "Alta",
+  "categoriaId": "c2a28948-80c4-4334-b3cf-e4a9e812d2d3"
+}
+### 2
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "descripcion": "envio a provincia",
+  "estado": "pendiente",
+  "prioridad": "Media",
+  "categoriaId": "4de2b97c-771f-4e24-89de-409ff65d85f1"
+}
+### 3
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "descripcion": "requiere mantenimiento",
+  "estado": "pendiente",
+  "prioridad": "Baja",
+  "categoriaId": "1f6fd880-66e8-4bf4-a36e-e3698b9e7870"
+}
+
+### RF02: Listar todas las tareas 
+GET {{host}}/tasks
+
+### RF03: ACTUALIZAR CONTENIDO Y PROPIEDADES DE LA TAREA
+PATCH {{host}}/tasks/5f43dddd-bf84-4102-a57b-2aac51fd0029
+Content-Type: application/json
+
+{
+  "descripcion": "Reunión con exito",
+  "estado": "completada",
+  "prioridad": "Alta",
+  "fechaLimite": "2025-12-16T23:59:00.000Z"
+}
+
+### RF04: Cambiar estado de tarea
+PATCH {{host}}/tasks/8c4f66c3-a14f-4c67-a391-80103755fa4f/toggle-status
+
+### RF05: Eliminar una tarea
+DELETE {{host}}/tasks/5f43dddd-bf84-4102-a57b-2aac51fd0029
+
+### RF07: Filtrar tareas por estado
+GET {{host}}/tasks/status/pendiente
+
+###
+GET {{host}}/tasks/status/completada
+
+### RF07: Filtrar tareas por prioridad
+GET {{host}}/tasks/priority/Alta
+
+###
+GET {{host}}/tasks/priority/Media
+
+###
+GET {{host}}/tasks/priority/Baja
+
+### RF07: Filtrar tareas por categoría
+GET {{host}}/tasks/category/1f6fd880-66e8-4bf4-a36e-e3698b9e7870
+
+###  RF10: ACTUALIZAR NOMBRE DE LA CATEGORÍA
+PATCH {{host}}/categories/1f6fd880-66e8-4bf4-a36e-e3698b9e7870
+Content-Type: application/json
+
+{
+  "nombre": "Autos"
+}
